@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   CENTRALIZED COLOR PALETTE & DESIGN TOKENS
+   Modify any color variable below to update the entire portfolio theme.
+   ========================================================================== */
+:root {
+  /* Core Palette */
+  --background: #FAF9F5;
+  --foreground: #2b2118;
+  --muted: #88847D;
+  --accent: #c15f3c;
+  --border: #EAE5DC;
+
+  /* Derived Light Surfaces & Semantic Tokens */
+  --card-background: #FFFFFF;
+  --surface-subtle: #F3F0E8;
+  --accent-hover: #a94f30;
+  --accent-soft: #F9EDE8;
+  --accent-border: #E5B9A8;
+  --foreground-soft: #4A3E35;
+  --border-strong: #D6CFC3;
+
+  /* Typography */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    overflow-x: hidden;
+    margin: 0;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: #FFFFFF;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+/* Subtle Swiss architectural grid background utility */
+.bg-swiss-grid {
+  background-image:
+    linear-gradient(to right, rgba(43, 33, 24, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(43, 33, 24, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Custom subtle scrollbar for modals */
+.modal-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.modal-scroll::-webkit-scrollbar-track {
+  background: var(--surface-subtle);
+}
+
+.modal-scroll::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
+
+.modal-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
